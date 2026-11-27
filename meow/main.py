@@ -294,7 +294,8 @@ async def http_exception(request: Request, exc: StarletteHTTPException):
     if exc.status_code == 403:
         return templates.TemplateResponse("403.html", ctx(request), status_code=403)
     return HTMLResponse(f"<h1>{exc.status_code}</h1><p>{exc.detail}</p>", status_code=exc.status_code)
-
+key_path = 'key.pem'
+cert_path = 'cert.pem'
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("main:app", host="127.0.0.1", port=8000, reload=True)
+    uvicorn.run("main:app", host="127.0.0.1", port=8000, ssl_keyfile=key_path, ssl_certfile=cert_path, reload=True)
