@@ -32,7 +32,7 @@
 ![Главнаяадмин](images/mainadmin.png)
 
 Редактирование книг и прочее
-![Добавление](images/editbook1.png)
+![Добавление](images/edibook1.png)
 ![Редактирование](images/editbook2.png)
 
 Логи
