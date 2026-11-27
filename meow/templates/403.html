@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="not-found">
+    <h1>403</h1>
+    <div class="cat">
+        <!-- Котик на странице 403: static/icons/403.png -->
+        <img src="/static/icons/403.gif" alt="котик унижает" class="cat-img" onerror="this.style.display='none'">
+    </div>
+    <h2>Мяу! Сюда нельзя</h2>
+    <p style="color:var(--muted)">Котик охраняет эту территорию. У вас нет прав для просмотра этой страницы.</p>
+    <p style="color:var(--muted)">Вернуться <a href="/" style="color:var(--accent)">на главную</a>.</p>
+</div>
+{% endblock %}

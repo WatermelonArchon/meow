@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Книжные Котики</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<header>
+    <a href="/" class="logo">
+        <img src="/static/icons/logo.jpg" class="logo-icon" alt="" onerror="this.style.display='none'">
+        Книжные Котики
+    </a>
+    <nav>
+        <a href="/">Главная</a>
+        {% if user %}
+            <a href="/profile" class="nav-user" title="{{ user }}">
+                <img src="{{ user_avatar | default('/static/icons/default-avatar.jpg') }}" class="nav-avatar" alt="{{ user }}" onerror="this.src='/static/icons/default-avatar.jpg'">
+                {% if role == 'admin' %}<span class="admin-mark">(ﾐචᆽචﾐ)</span>{% endif %}
+            </a>
+            {% if role == 'admin' %}<a href="/edit">Редактировать</a>{% endif %}
+            <a href="/logout">Выйти</a>
+        {% else %}
+            <a href="/login">Войти</a>
+        {% endif %}
+
+<div class="theme-group">
+    <button class="theme-toggle" onclick="toggleTheme()" title="Светлая / тёмная тема">
+        <span id="iconMoon" class="t-icon">🌙</span>
+        <span id="iconSun" class="t-icon" style="display:none">☀️</span>
+    </button>
+    <button class="theme-toggle" onclick="cyclePalette()" title="Переключить палитру">
+        <span class="t-icon">⭐</span>
+    </button>
+</div>
+    </nav>
+</header>
+<main class="container">
+    {% block content %}{% endblock %}
+</main>
+<footer>Сделано с 🐾 и любовью к книгам · © 2026, Конторка бедной Ацу. Никаких прав, только обязанности</footer>
+<script src="/static/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="not-found">
+    <h1>404</h1>
+    <div class="cat">
+        <!-- Котик на странице 404: static/icons/404.png -->
+        <img src="/static/icons/404.png" alt="котик" class="cat-img" onerror="this.style.display='none'">
+    </div>
+    <h2>Мяу! Страница потерялась</h2>
+    <p style="color:var(--muted)">Котик утащил её в клубок. Попробуйте вернуться <a href="/" style="color:var(--accent)">на главную</a>.</p>
+</div>
+{% endblock %}

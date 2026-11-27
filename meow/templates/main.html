@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 style="text-align:center">Рейтинг литературных произведений</h1>
+<p style="text-align:center;color:var(--muted)">Оценивайте книги от 0 до 10 лапок-звёзд и спорьте в комментариях!</p>
+
+{% if not books %}
+    <p style="text-align:center;color:var(--muted);margin-top:40px">Пока нет ни одной книги. Админ может добавить их в разделе «Редактировать».</p>
+{% else %}
+<div class="grid">
+    {% for b in books %}
+    <div class="card">
+        <!-- ДЕФОЛТНАЯ ОБЛОЖКА: static/icons/default-cover.jpg -->
+        <img class="cover" src="{{ b.cover }}" alt="обложка" onerror="this.src='/static/icons/default-cover.jpg'">
+        <div class="body">
+            <h3>{{ b.title }}</h3>
+            <div class="author">{{ b.author }}, {{ b.year }}</div>
+            <div class="meta">{{ b.words }} слов</div>
+            <div>
+                <span class="stars">
+                    {% set filled = (b.avg_rating | round(0, 'floor') | int) %}
+                    {% for i in range(10) %}
+                        {% if i < filled %}
+                            <svg viewBox="0 0 24 24" class="star on"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>
+                        {% else %}
+                            <svg viewBox="0 0 24 24" class="star off"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>
+                        {% endif %}
+                    {% endfor %}
+                </span>
+                <small style="color:var(--muted);margin-left:6px">{{ b.avg_rating }} ({{ b.rating_count }})</small>
+            </div>
+            <a class="read-more" href="/book/{{ b.id }}">Открыть</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

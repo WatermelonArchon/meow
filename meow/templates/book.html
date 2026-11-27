@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<a href="/" class="back-to-books">← К списку книг</a>
+
+<div class="book-detail">
+    <img class="cover" src="{{ book.cover }}" alt="обложка" onerror="this.src='/static/icons/default-cover.jpg'">
+    <div>
+        <h1>{{ book.title }}</h1>
+        <div class="author">{{ book.author }}, {{ book.year }}</div>
+        <div style="color:var(--muted)">{{ book.words }} слов</div>
+        <div class="rate-box">
+            <div>Средняя оценка: <b>{{ avg_rating }}</b> / 10 (оценок: {{ rating_count }})</div>
+            {% if user %}
+                <form method="post" action="/book/{{ book.id }}/rate" style="margin-top:10px">
+                    <div>Ваша оценка:</div>
+                    <div class="big-stars" id="rateStars">
+                        {% for i in range(1, 11) %}
+                            <span data-score="{{ i }}" title="{{ i }} из 10">
+                                <svg viewBox="0 0 24 24" class="star big-star {% if my_rating is not none and i <= my_rating %}on{% else %}off{% endif %}"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>
+                            </span>
+                        {% endfor %}
+                    </div>
+                    <input type="hidden" name="score" id="rateInput" value="{{ my_rating if my_rating is not none else 0 }}">
+                    <button type="submit" class="btn-themed">Сохранить 🐾</button>
+                </form>
+            {% else %}
+                <div style="color:var(--muted);margin-top:8px">Войдите, чтобы оценить</div>
+            {% endif %}
+        </div>
+        <div class="summary">{{ book.summary }}</div>
+    </div>
+</div>
+<div class="comments">
+    <h2>💬 Комментарии ({{ comments|length }})</h2>
+    {% for c in comments %}
+        <div class="comment">
+            <span class="who">{{ c.username }}{% if c.role == 'admin' %} <span class="admin-mark">(ﾐචᆽචﾐ)</span>{% endif %}</span>
+            <span class="when">{{ c.timestamp }}</span>
+            <div class="text">{{ c.text }}</div>
+        </div>
+    {% else %}
+        <p style="color:var(--muted)">Пока никто не спорит. Будьте первым!</p>
+    {% endfor %}
+    {% if user %}
+        <form method="post" action="/book/{{ book.id }}/comment" class="comment-form">
+            <textarea name="text" placeholder="Напишите комментарий..." required></textarea>
+            <button type="submit" class="btn-themed">Отправить 🐾</button>
+        </form>
+    {% else %}
+        <p style="color:var(--muted);margin-top:16px">Войдите, чтобы оставить комментарий.</p>
+    {% endif %}
+</div>
+{% endblock %}

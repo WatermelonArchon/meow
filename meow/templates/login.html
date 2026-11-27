@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth-box">
+    <!-- Котик на странице входа: static/icons/auth-cat.png (опционально) -->
+    <img src="/static/icons/auth-cat.png" class="auth-cat-img" alt="" onerror="this.style.display='none'">
+
+    <div class="tabs">
+        <button id="tab-login" class="active" onclick="switchTab('login')">Вход</button>
+        <button id="tab-register" onclick="switchTab('register')">Регистрация</button>
+    </div>
+
+    {% if error %}
+    <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <!-- ═══ ВХОД ═══ -->
+    <form id="loginForm" method="post" action="/login">
+        <label>Мяумяумяу</label>
+        <input name="username" required placeholder="мямямямя@мямя.мя или мяумяу">
+
+        <label>Мяумяу</label>
+        <div class="cat-pw-wrapper">
+            <input type="text" id="login_pw_display" class="cat-pw-input" autocomplete="current-password" placeholder="Мяумяумяу">
+            <input type="hidden" name="password" id="login_pw_real">
+        </div>
+        <button type="button" class="pw-toggle" onclick="togglePwVisibility('login_pw_display','login_pw_real',this)">👁 мямямя</button>
+
+        <button type="submit" class="auth-submit">Мяяяяу 🐾</button>
+    </form>
+
+    <!-- ═══ РЕГИСТРАЦИЯ ═══ -->
+    <form id="registerForm" method="post" action="/register" style="display:none">
+        <label>Мяумяу</label>
+        <input name="username" required minlength="3" placeholder="Мяумяу">
+
+        <label>Мяумяу</label>
+        <input name="email" type="email" required placeholder="мямямямя@мямя.мя">
+
+        <label>Мяумяу</label>
+        <div class="cat-pw-wrapper">
+            <input type="text" id="reg_pw_display" class="cat-pw-input" autocomplete="new-password" placeholder="мяумяу">
+            <input type="hidden" name="password" id="reg_pw_real">
+        </div>
+        <button type="button" class="pw-toggle" onclick="togglePwVisibility('reg_pw_display','reg_pw_real',this)">👁 мямямя</button>
+
+        <div class="pw-strength" id="pwStrength" hidden>
+            <div class="pw-strength-bar"><div class="pw-strength-fill" id="pwStrengthFill"></div></div>
+            <div class="pw-strength-label" id="pwStrengthLabel"></div>
+            <ul class="pw-checks" id="pwChecks">
+                <li data-check="len12">от 12 символов</li>
+                <li data-check="lower">строчные a-z</li>
+                <li data-check="upper">заглавные A-Z</li>
+                <li data-check="digit">цифры 0-9</li>
+                <li data-check="special">спецсимволы !@#$</li>
+                <li data-check="nospaces">без пробелов</li>
+                <li data-check="noseq">без последовательностей 123, abc</li>
+            </ul>
+        </div>
+
+        <label>Мяумяу</label>
+        <div class="cat-pw-wrapper">
+            <input type="text" id="reg_pw2_display" class="cat-pw-input" autocomplete="new-password" placeholder="мяумяу">
+            <input type="hidden" name="password2" id="reg_pw2_real">
+        </div>
+        <button type="button" class="pw-toggle" onclick="togglePwVisibility('reg_pw2_display','reg_pw2_real',this)">👁 мямямя</button>
+
+        <div class="pw-match" id="pwMatch" hidden></div>
+
+        <button type="submit" class="auth-submit">Мяяяяу 🐾</button>
+    </form>
+</div>
+{% endblock %}

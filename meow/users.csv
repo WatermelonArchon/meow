@@ -1,0 +1,5 @@
+username,password_hash,avatar_path,role,email,bio
+Арбузер,$2b$12$UMi883Pz/FL8iMIzHpZ5cuNk.92VdzfNJEbH8iswlk7h3FTZZV7NC,/static/upload/ava_________464ff967.jpg,admin,,Я позорище АХАХАХХАХАХАХАХАХАХ
+admin,$2b$12$fiKVzpF0VG.yioMxPcBCBucz95ha8vXNDeTnx7OV7nmZUcmxElYu.,/static/icons/default-avatar.jpg,admin,,
+reader,$2b$12$KtsnvD9/eGRt.C54ARQIJuIPAiRWbHwOGJjXOSCKQUsIhcwFRoWTm,/static/icons/default-avatar.jpg,reader,,
+мьмьмьмьмьмьмь,$2b$12$2e9jKsNK93Uwpbn91tONYejTBvQ3YHnCnyEcbQRRzc/7ijbFaWN2i,/static/icons/default-avatar.jpg,reader,,

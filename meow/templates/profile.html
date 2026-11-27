@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="profile-wrap">
+    <div class="profile-header">
+        <!-- ДЕФОЛТНАЯ АВАТАРКА: static/icons/default-avatar.jpg -->
+        <img class="ava" src="{{ profile.avatar_path }}" alt="avatar" onerror="this.src='/static/icons/default-avatar.jpg'">
+        <div class="profile-info">
+            <h2>{{ profile.username }}{% if profile.role == 'admin' %} <span class="admin-mark">(ﾐචᆽචﾐ)</span>{% endif %}</h2>
+            {% if profile.bio %}
+            <div class="bio-display">{{ profile.bio }}</div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="profile-form-section">
+        <h3>Редактировать профиль</h3>
+        <form method="post" action="/profile" enctype="multipart/form-data">
+            <label>О себе</label>
+            <textarea name="bio" placeholder="Расскажите о себе, любимых книгах и котиках..." maxlength="500">{{ profile.bio or '' }}</textarea>
+            <small style="color:var(--muted);display:block;margin:-6px 0 10px">Максимум 500 символов</small>
+
+            <label>Новый пароль (оставьте пустым, чтобы не менять)</label>
+            <div class="cat-pw-wrapper">
+                <input type="text" id="prof_pw_display" class="cat-pw-input" autocomplete="new-password" placeholder="••••••••">
+                <input type="hidden" name="new_password" id="prof_pw_real">
+            </div>
+            <button type="button" class="pw-toggle" onclick="togglePwVisibility('prof_pw_display','prof_pw_real',this)">👁 показать</button>
+
+            <label>Новая аватарка</label>
+            <input type="file" name="avatar" accept="image/*">
+
+            <button type="submit" class="auth-submit">Сохранить 🐾</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

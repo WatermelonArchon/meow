@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>✏️ Редактирование книг</h1>
+<div class="form-box" style="max-width:600px">
+    <h2>Добавить / изменить книгу</h2>
+    <form method="post" action="/edit" enctype="multipart/form-data">
+        <input type="hidden" name="book_id" id="book_id">
+        <label>Автор</label><input name="author" id="edit_author" required>
+        <label>Название</label><input name="title" id="edit_title" required>
+        <label>Год публикации</label><input name="year" id="edit_year" required>
+        <label>Количество слов</label><input name="words" id="edit_words" type="number" min="0" required>
+        <label>Краткое содержание</label><textarea name="summary" id="edit_summary" required></textarea>
+        <label>Обложка (оставьте пустым, чтобы не менять)</label><input type="file" name="cover" accept="image/*">
+        <button type="submit" class="btn-themed">Сохранить 🐾</button>
+        <button type="button" onclick="clearForm()" class="btn-themed" style="background:var(--muted)">Очистить форму</button>
+    </form>
+</div>
+<h2>Существующие книги</h2>
+{% for b in books %}
+<div class="book-row" data-book='{"id":"{{ b.id }}","title":"{{ b.title|e }}","author":"{{ b.author|e }}","year":"{{ b.year }}","words":"{{ b.words }}","summary":"{{ b.summary|e }}"}'>
+    <div class="info">
+        <b>{{ b.title }}</b> — {{ b.author }}, {{ b.year }}
+        <small>ID: {{ b.id }} · {{ b.words }} слов</small>
+    </div>
+    <div class="actions">
+        <button type="button" onclick="editBook(this)" class="edit-btn">✏️ Изменить</button>
+        <form method="post" action="/edit/delete/{{ b.id }}" onsubmit="return confirm('Удалить книгу?')" style="display:inline">
+            <button type="submit">🗑️ Удалить</button>
+        </form>
+    </div>
+</div>
+{% else %}
+<p style="color:var(--muted)">Книг пока нет.</p>
+{% endfor %}
+<script>
+function editBook(btn) {
+    const row = btn.closest('.book-row');
+    const data = JSON.parse(row.dataset.book);
+    document.getElementById('book_id').value = data.id;
+    document.getElementById('edit_title').value = data.title;
+    document.getElementById('edit_author').value = data.author;
+    document.getElementById('edit_year').value = data.year;
+    document.getElementById('edit_words').value = data.words;
+    document.getElementById('edit_summary').value = data.summary;
+    document.querySelector('.form-box').scrollIntoView({behavior: 'smooth'});
+}
+function clearForm() {
+    document.getElementById('book_id').value = '';
+    document.getElementById('edit_title').value = '';
+    document.getElementById('edit_author').value = '';
+    document.getElementById('edit_year').value = '';
+    document.getElementById('edit_words').value = '';
+    document.getElementById('edit_summary').value = '';
+}
+</script>
+{% endblock %}
