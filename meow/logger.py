@@ -2,12 +2,10 @@ import os
 import csv
 from pathlib import Path
 from datetime import datetime
-
 BASE_DIR = Path(__file__).parent
 LOG_DIR = BASE_DIR / "logs"
 LOG_FILE = LOG_DIR / "actions.csv"
 def log_action(user: str | None, action: str, details: str = ""):
-    """Пишет лог в один CSV-файл — logs/actions.csv"""
     try:
         os.makedirs(LOG_DIR, exist_ok=True)
         write_header = not LOG_FILE.exists()
